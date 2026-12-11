@@ -2,6 +2,8 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { MembersData } from "../ExampleData";
 import axios from "axios";
 
+const SERVER_URL = process.env.REACT_APP_SERVER_URL;
+
 // Initial State
 const initialState = {
   value: MembersData,
@@ -18,11 +20,11 @@ const initialState = {
   adminLoginError: false,
 };
 
-// Register Member using API
+// Register Member
 export const registerMember = createAsyncThunk(
   "members/registerMember",
   async (memberData) => {
-    const response = await axios.post("http://localhost:3001/registerUser", {
+    const response = await axios.post(`${SERVER_URL}/registerUser`, {
       name: memberData.name,
       email: memberData.email,
       password: memberData.password,
@@ -32,11 +34,11 @@ export const registerMember = createAsyncThunk(
   },
 );
 
-// Login Member using API
+// Login Member
 export const loginMember = createAsyncThunk(
   "members/loginMember",
   async (loginData) => {
-    const response = await axios.post("http://localhost:3001/login", {
+    const response = await axios.post(`${SERVER_URL}/login`, {
       email: loginData.email,
       password: loginData.password,
     });
@@ -48,11 +50,11 @@ export const loginMember = createAsyncThunk(
   },
 );
 
-// Admin Login using API
+// Admin Login
 export const adminLogin = createAsyncThunk(
   "members/adminLogin",
   async (loginData) => {
-    const response = await axios.post("http://localhost:3001/admin-login", {
+    const response = await axios.post(`${SERVER_URL}/admin-login`, {
       email: loginData.email,
       password: loginData.password,
     });
@@ -64,11 +66,11 @@ export const adminLogin = createAsyncThunk(
   },
 );
 
-// Get All Members (Admin Only)
+// Get All Members
 export const getAdminMembers = createAsyncThunk(
   "members/getAdminMembers",
   async (token) => {
-    const response = await axios.get("http://localhost:3001/admin/members", {
+    const response = await axios.get(`${SERVER_URL}/admin/members`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -78,12 +80,12 @@ export const getAdminMembers = createAsyncThunk(
   },
 );
 
-// Delete Member (Admin Only)
+// Delete Member
 export const deleteAdminMember = createAsyncThunk(
   "members/deleteAdminMember",
   async ({ memberId, token }) => {
     const response = await axios.delete(
-      `http://localhost:3001/admin/members/${memberId}`,
+      `${SERVER_URL}/admin/members/${memberId}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -100,7 +102,7 @@ export const updateAdminMember = createAsyncThunk(
   "members/updateAdminMember",
   async ({ memberId, name, email, token }) => {
     const response = await axios.put(
-      `http://localhost:3001/admin/updateMember/${memberId}`,
+      `${SERVER_URL}/admin/updateMember/${memberId}`,
       {
         name: name,
         email: email,
@@ -116,7 +118,7 @@ export const updateAdminMember = createAsyncThunk(
   },
 );
 
-// Update Member Profile using API
+// Update Member Profile
 export const updateMemberProfile = createAsyncThunk(
   "members/updateMemberProfile",
   async (memberData) => {
@@ -130,7 +132,7 @@ export const updateMemberProfile = createAsyncThunk(
     }
 
     const response = await axios.put(
-      `http://localhost:3001/updateUserProfile/${encodeURIComponent(memberData.email)}`,
+      `${SERVER_URL}/updateUserProfile/${encodeURIComponent(memberData.email)}`,
       formData,
     );
 
@@ -163,7 +165,6 @@ export const memberSlice = createSlice({
       });
     },
 
-    // Logout Member or Admin
     logoutMember: (state) => {
       state.user = {};
       state.memberToken = null;
@@ -178,6 +179,7 @@ export const memberSlice = createSlice({
 
   extraReducers: (builder) => {
     builder
+
       // Register
       .addCase(registerMember.pending, (state) => {
         state.isLoading = true;

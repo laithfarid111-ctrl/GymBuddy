@@ -4,6 +4,8 @@ import { FaUserCircle, FaEdit, FaTimes } from "react-icons/fa";
 import { updateMemberProfile } from "../Features/MemberSlice";
 import Location from "./Location";
 
+const SERVER_URL = process.env.REACT_APP_SERVER_URL;
+
 const MemberProfile = () => {
   const user = useSelector((state) => state.members?.user || {});
   const dispatch = useDispatch();
@@ -71,10 +73,7 @@ const MemberProfile = () => {
         <div className="profile-image-container">
           {previewImage || user.profilePic ? (
             <img
-              src={
-                previewImage ||
-                `http://localhost:3001/uploads/${user.profilePic}`
-              }
+              src={previewImage || `${SERVER_URL}/uploads/${user.profilePic}`}
               alt="Member Profile"
               className="profile-image"
             />

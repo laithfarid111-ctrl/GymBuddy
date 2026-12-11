@@ -2,12 +2,18 @@ import React from "react";
 import "@testing-library/jest-dom";
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
-import FitnessFeed from "../Components/FitnessFeed";
+import { Provider } from "react-redux";
 
+import FitnessFeed from "../Components/FitnessFeed";
+import { gymStore } from "../Store/gymStore";
+
+const renderWithProvider = (component) => {
+  return render(<Provider store={gymStore}>{component}</Provider>);
+};
 
 describe("FitnessFeed", () => {
   it("should render the FitnessFeed component", () => {
-    render(<FitnessFeed />);
+    renderWithProvider(<FitnessFeed />);
 
     const heading = screen.getByRole("heading", { level: 1 });
 
@@ -15,79 +21,85 @@ describe("FitnessFeed", () => {
   });
 
   it("should display the welcome message", () => {
-    render(<FitnessFeed />);
+    renderWithProvider(<FitnessFeed />);
 
     const text = screen.getByText(/Welcome to GymBuddy/i);
 
     expect(text).toBeInTheDocument();
   });
+
   it("should display the workout heading", () => {
-  render(<FitnessFeed />);
+    renderWithProvider(<FitnessFeed />);
 
-  const heading = screen.getByRole("heading", {
-    name: /Find Your Workout/i,
+    const heading = screen.getByRole("heading", {
+      name: /Find Your Workout/i,
+    });
+
+    expect(heading).toBeInTheDocument();
   });
 
-  expect(heading).toBeInTheDocument();
-});
-it("should display the muscle group selection", () => {
-  render(<FitnessFeed />);
+  it("should display the muscle group selection", () => {
+    renderWithProvider(<FitnessFeed />);
 
-  const muscleSelect = screen.getByLabelText("Select Muscle Group");
+    const muscleSelect = screen.getByLabelText("Select Muscle Group");
 
-  expect(muscleSelect).toBeInTheDocument();
-});
-it("should display the gender options", () => {
-  render(<FitnessFeed />);
-
-  const maleOption = screen.getByLabelText("Male");
-  const femaleOption = screen.getByLabelText("Female");
-
-  expect(maleOption).toBeInTheDocument();
-  expect(femaleOption).toBeInTheDocument();
-});
-it("should display the show workout button", () => {
-  render(<FitnessFeed />);
-
-  const button = screen.getByRole("button", {
-    name: /SHOW WORKOUT/i,
+    expect(muscleSelect).toBeInTheDocument();
   });
 
-  expect(button).toBeInTheDocument();
-});
-it("should display an error when no options are selected", () => {
-  render(<FitnessFeed />);
+  it("should display the gender options", () => {
+    renderWithProvider(<FitnessFeed />);
 
-  const button = screen.getByRole("button", {
-    name: /SHOW WORKOUT/i,
+    const maleOption = screen.getByLabelText("Male");
+    const femaleOption = screen.getByLabelText("Female");
+
+    expect(maleOption).toBeInTheDocument();
+    expect(femaleOption).toBeInTheDocument();
   });
 
-  fireEvent.click(button);
+  it("should display the show workout button", () => {
+    renderWithProvider(<FitnessFeed />);
 
-  const error = screen.getByText(
-    "Please select a muscle and your gender."
-  );
+    const button = screen.getByRole("button", {
+      name: /SHOW WORKOUT/i,
+    });
 
-  expect(error).toBeInTheDocument();
-});
-it("should display the selected workout", () => {
-  render(<FitnessFeed />);
-
-  const muscleSelect = screen.getByLabelText("Select Muscle Group");
-  fireEvent.change(muscleSelect, {
-    target: { value: "CHEST" },
+    expect(button).toBeInTheDocument();
   });
 
-  const maleOption = screen.getByLabelText("Male");
-  fireEvent.click(maleOption);
+  it("should display an error when no options are selected", () => {
+    renderWithProvider(<FitnessFeed />);
 
-  const button = screen.getByRole("button", {
-    name: /SHOW WORKOUT/i,
+    const button = screen.getByRole("button", {
+      name: /SHOW WORKOUT/i,
+    });
+
+    fireEvent.click(button);
+
+    const error = screen.getByText("Please select a muscle and your gender.");
+
+    expect(error).toBeInTheDocument();
   });
-  fireEvent.click(button);
 
-  expect(
-    screen.getByRole("heading", { name: "Barbell Bench Press" })
-  ).toBeInTheDocument();
-});
+  it("should display the selected workout", () => {
+    renderWithProvider(<FitnessFeed />);
+
+    const muscleSelect = screen.getByLabelText("Select Muscle Group");
+
+    fireEvent.change(muscleSelect, {
+      target: { value: "CHEST" },
+    });
+
+    const maleOption = screen.getByLabelText("Male");
+    fireEvent.click(maleOption);
+
+    const button = screen.getByRole("button", {
+      name: /SHOW WORKOUT/i,
+    });
+
+    fireEvent.click(button);
+
+    expect(
+      screen.getByRole("heading", { name: "Barbell Bench Press" }),
+    ).toBeInTheDocument();
+  });
 });

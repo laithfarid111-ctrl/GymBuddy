@@ -1,6 +1,8 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
+const SERVER_URL = process.env.REACT_APP_SERVER_URL;
+
 const initialState = {
   posts: [],
   comments: [],
@@ -14,7 +16,7 @@ export const savePost = createAsyncThunk(
   "posts/savePost",
   async (postData, { rejectWithValue }) => {
     try {
-      const response = await axios.post("http://localhost:3001/savePost", {
+      const response = await axios.post(`${SERVER_URL}/savePost`, {
         postMsg: postData.postMsg,
         email: postData.email,
       });
@@ -31,7 +33,7 @@ export const getPosts = createAsyncThunk(
   "posts/getPosts",
   async (_, { rejectWithValue }) => {
     try {
-      const response = await axios.get("http://localhost:3001/getPosts");
+      const response = await axios.get(`${SERVER_URL}/getPosts`);
 
       return Array.isArray(response.data.posts) ? response.data.posts : [];
     } catch (error) {
@@ -46,7 +48,7 @@ export const likePost = createAsyncThunk(
   async (postData, { rejectWithValue }) => {
     try {
       const response = await axios.put(
-        `http://localhost:3001/likePost/${postData.postId}`,
+        `${SERVER_URL}/likePost/${postData.postId}`,
         {},
         {
           headers: {
@@ -68,7 +70,7 @@ export const dislikePost = createAsyncThunk(
   async (postData, { rejectWithValue }) => {
     try {
       const response = await axios.put(
-        `http://localhost:3001/dislikePost/${postData.postId}`,
+        `${SERVER_URL}/dislikePost/${postData.postId}`,
         {},
         {
           headers: {
@@ -90,7 +92,7 @@ export const addComment = createAsyncThunk(
   async (commentData, { rejectWithValue }) => {
     try {
       const response = await axios.post(
-        `http://localhost:3001/addComment/${commentData.postId}`,
+        `${SERVER_URL}/addComment/${commentData.postId}`,
         {
           userId: commentData.userId,
           email: commentData.email,
