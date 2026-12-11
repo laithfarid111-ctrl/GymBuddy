@@ -1,0 +1,46 @@
+.gym-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 50px;
+  background-color: #171717;
+  color: white;
+}
+
+.gym-logo h2 {
+  margin: 0;
+  color: #ff6b35;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.gym-links {
+  display: flex;
+  gap: 30px;
+}
+
+.gym-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.gym-links a:hover {
+  color: #ff6b35;
+}
+
+@media (max-width: 600px) {
+  .gym-navigation {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .gym-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+}
