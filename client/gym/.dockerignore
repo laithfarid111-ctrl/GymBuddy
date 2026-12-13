@@ -1,0 +1,7 @@
+node_modules
+build
+.git
+.git_backup
+.env
+.env.*
+npm-debug.log

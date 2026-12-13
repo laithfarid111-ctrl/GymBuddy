@@ -1,0 +1,19 @@
+
+services:
+  backend:
+    build: ./server
+    container_name: gymbuddy-backend
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./server/.env
+    restart: unless-stopped
+
+  frontend:
+    build: ./client/gym
+    container_name: gymbuddy-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -38,3 +38,4 @@ yarn-error.log*
 **/dist/
 # Backup Git repository
 client/gym/.git_backup/
+client/gym/build/
